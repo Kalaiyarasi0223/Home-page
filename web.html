@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShineMoon ☾✧ -</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #a855f7;
+    --secondary: #06b6d4;
+    --bg: #030712;
+    --text: #f3f4f6;
+    --card-bg: #0f172a;
+    --nav-bg: rgba(3, 7, 18, 0.85);
+    --border-color: rgba(168, 85, 247, 0.2);
+}
+
+.light-mode {
+    --bg: #f8fafc;
+    --text: #0f172a;
+    --card-bg: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --border-color: rgba(168, 85, 247, 0.15);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Navbar */
+.navbar {
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    background: linear-gradient(45deg, #c084fc, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #a855f7 !important;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 92vh;
+    background: linear-gradient(135deg, rgba(3, 7, 18, 0.9), rgba(15, 23, 42, 0.85)),
+                url("https://images.unsplash.com/photo-1518770660439-4636190af475") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.glass {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    backdrop-filter: blur(25px);
+    border-radius: 35px;
+    padding: 50px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(168, 85, 247, 0.1);
+}
+
+.light-mode .glass {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    color: var(--text);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: #a855f7;
+    box-shadow: 0 20px 40px rgba(168, 85, 247, 0.25);
+}
+
+/* Buttons */
+.btn-custom {
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-neon {
+    background: linear-gradient(45deg, #a855f7, #06b6d4);
+    border: none;
+    color: white;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+.btn-neon:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.6);
+    color: white;
+}
+
+/* Quick Links Card Hover */
+.quick-link {
+    display: block;
+    padding: 30px 20px;
+    border-radius: 24px;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+}
+
+.quick-link:hover {
+    transform: translateY(-5px);
+    filter: brightness(1.2);
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Table Styling */
+.table {
+    color: var(--text);
+    border-color: var(--border-color);
+}
+
+/* Back to Top */
+#topBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    z-index: 99;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+    <a class="navbar-brand fs-4">
+        <i class="bi bi-cpu-fill me-2"></i>ShineMoon ☾✧
+    </a>
+    <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+            <input id="search" class="form-control rounded-pill px-4 bg-transparent text-light border-secondary" placeholder="⚡ Search Course...">
+            <button class="btn btn-outline-info rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;" onclick="toggleMode()">
+                <i class="bi bi-sun-fill fs-6" id="modeIcon"></i>
+            </button>
+        </div>
+    </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container text-center">
+    <div class="glass mx-auto col-lg-10">
+        <span class="badge bg-purple bg-opacity-25 text-purple px-4 py-2 rounded-pill mb-3 border border-purple border-opacity-50">🚀 Next-Gen Digital Ecosystem</span>
+        <h1 class="display-3 fw-extrabold mb-3 text-white">Welcome to My Cyber Universe</h1>
+        <p class="lead text-light opacity-75 mb-4">Where elite code, futuristic UI/UX design, and lightning-fast web applications collide.</p>
+        <h4 id="liveTime" class="text-cyan fw-bold font-monospace mb-4">Loading Time...</h4>
+        
+        <div class="row mt-4 g-4">
+            <div class="col-md-4">
+                <div class="p-3 bg-white bg-opacity-5 rounded-4 border border-secondary border-opacity-25">
+                    <h2 class="counter text-warning fw-bold mb-1" id="students">0</h2>
+                    <p class="mb-0 text-light small">Active Learners</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 bg-white bg-opacity-5 rounded-4 border border-secondary border-opacity-25">
+                    <h2 class="counter text-info fw-bold mb-1" id="coursesCount">0</h2>
+                    <p class="mb-0 text-light small">Elite Courses</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 bg-white bg-opacity-5 rounded-4 border border-secondary border-opacity-25">
+                    <h2 class="counter text-success fw-bold mb-1" id="projects">0</h2>
+                    <p class="mb-0 text-light small">Live Deployments</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-neon btn-custom mt-5" onclick="goCourse()">
+            Explore Cyber Labs <i class="bi bi-chevron-right ms-2"></i>
+        </button>
+    </div>
+</div>
+</section>
+
+<!-- COURSES SECTION -->
+<section id="courses" class="container my-5 pt-4">
+<div class="text-center mb-5">
+    <h2 class="fw-bold display-5">Master Tech Matrix</h2>
+    <p class="text-muted">Pick your specialization and start building real-world projects</p>
+    
+    <!-- Filter Buttons -->
+    <div class="d-flex justify-content-center flex-wrap gap-2 mt-4">
+        <button class="btn btn-dark rounded-pill px-4 border border-secondary" onclick="filterCourse('all')">All Labs</button>
+        <button class="btn btn-outline-danger rounded-pill px-4" onclick="filterCourse('frontend')">Frontend</button>
+        <button class="btn btn-outline-success rounded-pill px-4" onclick="filterCourse('backend')">Backend</button>
+        <button class="btn btn-outline-warning rounded-pill px-4" onclick="filterCourse('design')">Design</button>
+    </div>
+</div>
+
+<div class="row g-4" id="courseList">
+    <!-- HTML -->
+    <div class="col-md-3 course-card" data-category="frontend">
+        <div class="card h-100 p-3">
+            <div class="card-body text-center d-flex flex-column justify-content-between">
+                <div>
+                    <i class="bi bi-filetype-html display-3 text-danger"></i>
+                    <h4 class="mt-3 fw-bold">HTML 5</h4>
+                    <p class="text-muted small">Semantic Structure & Web Standards</p>
+                    <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-1 rounded-pill">Frontend</span>
+                </div>
+                <button class="btn btn-neon btn-custom w-100 mt-4" onclick="enroll('HTML 5')">Enroll Lab</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CSS -->
+    <div class="col-md-3 course-card" data-category="design">
+        <div class="card h-100 p-3">
+            <div class="card-body text-center d-flex flex-column justify-content-between">
+                <div>
+                    <i class="bi bi-palette-fill display-3 text-primary"></i>
+                    <h4 class="mt-3 fw-bold">CSS 3</h4>
+                    <p class="text-muted small">Glassmorphism & Advanced Animations</p>
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-pill">Design</span>
+                </div>
+                <button class="btn btn-neon btn-custom w-100 mt-4" onclick="enroll('CSS 3')">Enroll Lab</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Javascript -->
+    <div class="col-md-3 course-card" data-category="frontend">
+        <div class="card h-100 p-3">
+            <div class="card-body text-center d-flex flex-column justify-content-between">
+                <div>
+                    <i class="bi bi-filetype-js display-3 text-warning"></i>
+                    <h4 class="mt-3 fw-bold">JavaScript</h4>
+                    <p class="text-muted small">Dynamic Logic & Async APIs</p>
+                    <span class="badge bg-warning bg-opacity-10 text-warning px-3 py-1 rounded-pill">Frontend</span>
+                </div>
+                <button class="btn btn-neon btn-custom w-100 mt-4" onclick="enroll('JavaScript')">Enroll Lab</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Node.js Backend -->
+    <div class="col-md-3 course-card" data-category="backend">
+        <div class="card h-100 p-3">
+            <div class="card-body text-center d-flex flex-column justify-content-between">
+                <div>
+                    <i class="bi bi-server display-3 text-success"></i>
+                    <h4 class="mt-3 fw-bold">Node.js</h4>
+                    <p class="text-muted small">REST APIs & Server Architecture</p>
+                    <span class="badge bg-success bg-opacity-10 text-success px-3 py-1 rounded-pill">Backend</span>
+                </div>
+                <button class="btn btn-neon btn-custom w-100 mt-4" onclick="enroll('Node.js')">Enroll Lab</button>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- COURSE TABLE -->
+<section class="container my-5 py-4">
+<h2 class="text-center fw-bold mb-4">Course Matrix Overview</h2>
+<div class="table-responsive card p-3">
+    <table class="table align-middle table-hover text-center mb-0">
+        <thead class="table-dark">
+            <tr>
+                <th>Module</th>
+                <th>Duration</th>
+                <th>Access Fee</th>
+                <th>Enrolled Users</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="fw-semibold">HTML 5</td><td>2 Weeks</td><td>₹1000</td><td>500+</td></tr>
+            <tr><td class="fw-semibold">CSS 3</td><td>3 Weeks</td><td>₹1500</td><td>400+</td></tr>
+            <tr><td class="fw-semibold">JavaScript</td><td>4 Weeks</td><td>₹2500</td><td>700+</td></tr>
+            <tr><td class="fw-semibold">Node.js</td><td>4 Weeks</td><td>₹3000</td><td>650+</td></tr>
+        </tbody>
+    </table>
+</div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="container my-5">
+<h2 class="text-center fw-bold mb-4">Cyber Portals</h2>
+<div class="row g-4">
+    <div class="col-md-3">
+        <a href="#courses" class="quick-link" style="background: linear-gradient(45deg, #3b82f6, #1d4ed8);">
+            <i class="bi bi-book fs-1 mb-2"></i>
+            <h5 class="fw-bold mb-0">Courses Hub</h5>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="#contact" class="quick-link" style="background: linear-gradient(45deg, #10b981, #047857);">
+            <i class="bi bi-envelope fs-1 mb-2"></i>
+            <h5 class="fw-bold mb-0">Direct Connect</h5>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="#home" class="quick-link" style="background: linear-gradient(45deg, #f59e0b, #d97706);">
+            <i class="bi bi-house fs-1 mb-2"></i>
+            <h5 class="fw-bold mb-0">Home Core</h5>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="#" class="quick-link" style="background: linear-gradient(45deg, #ef4444, #b91c1c);" onclick="showToast('Secure profile portal initializing...')">
+            <i class="bi bi-person fs-1 mb-2"></i>
+            <h5 class="fw-bold mb-0">User Profile</h5>
+        </a>
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="container my-5 py-4">
+<h2 class="text-center fw-bold mb-4">Transmit Transmission</h2>
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <form id="contactForm" class="card p-5 border-0 shadow-lg">
+            <input class="form-control mb-3 rounded-pill px-4 py-3 bg-transparent text-light border-secondary" id="name" placeholder="Your Alias / Name" required>
+            <input class="form-control mb-3 rounded-pill px-4 py-3 bg-transparent text-light border-secondary" id="email" type="email" placeholder="Your Secure Email" required>
+            <textarea class="form-control mb-3 rounded-4 px-4 py-3 bg-transparent text-light border-secondary" id="message" rows="4" placeholder="Your Message Content..." required></textarea>
+            <button class="btn btn-neon btn-custom w-100 py-3">Transmit Signal</button>
+        </form>
+    </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-5 mt-5 border-top border-secondary border-opacity-25" style="background: var(--card-bg);">
+    <h5 class="fw-bold text-gradient">ShineMoon Cyber Systems</h5>
+    <p id="footerText" class="text-muted small mb-0 mt-2"></p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button onclick="topFunction()" id="topBtn" class="btn btn-neon shadow-lg">
+    <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Live Clock
+function liveClock() {
+    let now = new Date();
+    document.getElementById("liveTime").innerHTML = now.toLocaleTimeString() + " | " + now.toLocaleDateString();
+}
+setInterval(liveClock, 1000);
+liveClock();
+
+// Theme Mode Toggle
+let darkStatus = localStorage.getItem("themeMode");
+if (darkStatus === "light") {
+    document.body.classList.add("light-mode");
+    document.getElementById("modeIcon").className = "bi bi-moon-fill fs-6";
+}
+
+function toggleMode() {
+    document.body.classList.toggle("light-mode");
+    let isLight = document.body.classList.contains("light-mode");
+    localStorage.setItem("themeMode", isLight ? "light" : "dark");
+    document.getElementById("modeIcon").className = isLight ? "bi bi-moon-fill fs-6" : "bi bi-sun-fill fs-6";
+}
+
+// Search Course
+document.getElementById("search").addEventListener("keyup", function() {
+    let value = this.value.toLowerCase();
+    document.querySelectorAll(".course-card").forEach(function(card) {
+        let name = card.querySelector("h4").innerText.toLowerCase();
+        card.style.display = name.includes(value) ? "block" : "none";
+    });
+});
+
+// Course Filter
+function filterCourse(category) {
+    document.querySelectorAll(".course-card").forEach(function(card) {
+        let type = card.getAttribute("data-category");
+        card.style.display = (category === "all" || type === category) ? "block" : "none";
+    });
+}
+
+// Scroll Handler
+function goCourse() {
+    document.getElementById("courses").scrollIntoView({ behavior: 'smooth' });
+}
+
+// Enroll System
+let enrollCount = Number(localStorage.getItem("enroll")) || 0;
+function enroll(course) {
+    enrollCount++;
+    localStorage.setItem("enroll", enrollCount);
+    showToast(`⚡ Synchronized & Enrolled in ${course}!`);
+}
+
+// Toast System
+function showToast(message) {
+    let toast = document.createElement("div");
+    toast.innerHTML = message;
+    toast.style.cssText = "position:fixed; bottom:30px; right:30px; background:linear-gradient(45deg, #a855f7, #06b6d4); color:white; padding:15px 25px; border-radius:30px; z-index:9999; box-shadow:0 10px 30px rgba(168,85,247,0.4); font-weight:600;";
+    document.body.appendChild(toast);
+    setTimeout(() => { toast.remove(); }, 3000);
+}
+
+// Counter Animation
+function counter(id, target) {
+    let num = 0;
+    let interval = setInterval(() => {
+        num += Math.ceil(target / 60);
+        if (num >= target) {
+            num = target;
+            clearInterval(interval);
+        }
+        document.getElementById(id).innerHTML = num + "+";
+    }, 20);
+}
+counter("students", 1500);
+counter("coursesCount", 25);
+counter("projects", 100);
+
+// Contact Form Handler
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+
+    if (!name || !email) {
+        showToast("Please fill all verification fields");
+        return;
+    }
+
+    let data = { name, email, message, date: new Date().toLocaleString() };
+    let old = JSON.parse(localStorage.getItem("messages")) || [];
+    old.push(data);
+    localStorage.setItem("messages", JSON.stringify(old));
+
+    showToast("🚀 Transmission Successful & Saved!");
+    this.reset();
+});
+
+// Back To Top
+let topBtn = document.getElementById("topBtn");
+window.onscroll = function() {
+    topBtn.style.display = (document.documentElement.scrollTop > 300) ? "block" : "none";
+};
+
+function topFunction() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Footer Year
+document.getElementById("footerText").innerHTML = `© ${new Date().getFullYear()} ShineMoon ☾✧ | Cyber Universe Architecture`;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Website</title>
+
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<!-- Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+
+
+<style>
+
+
+::root{
+    --primary:#6c5ce7;
+    --bg:#f5f7ff;
+    --text:#111827;
+}
+
+
+body{
+
+background:var(--bg);
+color:var(--text);
+font-family:'Segoe UI',sans-serif;
+transition:.4s;
+
+}
+
+
+
+/* Dark Mode */
+
+.dark-mode{
+
+--bg:#121212;
+--text:#ffffff;
+
+}
+
+
+.dark-mode .card{
+
+background:#1e1e1e;
+color:white;
+
+}
+
+
+.dark-mode .navbar{
+
+background:#000 !important;
+
+}
+
+
+.dark-mode .table{
+
+color:white;
+
+}
+
+
+
+
+/* Navbar */
+
+
+.navbar{
+
+position:sticky;
+top:0;
+z-index:1000;
+
+}
+.navbar{
+
+background:
+linear-gradient(
+90deg,
+#0f172a,
+#6d28d9
+);
+
+}
+
+
+
+
+/* Hero */
+
+
+.hero{
+
+min-height:90vh;
+
+background:
+linear-gradient(
+135deg,
+rgba(15,23,42,0.92),
+rgba(76,29,149,0.85)
+),
+url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3");
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+align-items:center;
+
+color:white;
+
+}
+
+.hero h1{
+
+font-size:60px;
+font-weight:800;
+
+}
+
+
+
+.hero p{
+
+font-size:22px;
+
+}
+
+
+
+
+/* Glass Card */
+
+
+.glass{
+
+background:
+rgba(255,255,255,0.12);
+
+border:1px solid rgba(255,255,255,0.25);
+
+backdrop-filter:blur(20px);
+
+border-radius:25px;
+
+padding:40px;
+
+box-shadow:
+0 20px 40px rgba(0,0,0,.3);
+
+}
+
+
+
+.dark-mode .glass{
+
+background:
+
+rgba(255,255,255,.08);
+
+}
+
+
+
+
+/* Counter */
+
+
+.counter-box{
+
+text-align:center;
+
+}
+
+
+
+.counter{
+
+font-size:45px;
+font-weight:bold;
+
+}
+
+
+
+
+
+/* Cards */
+
+
+.card{
+
+border:none;
+border-radius:25px;
+
+background:white;
+
+transition:.4s;
+
+}
+
+
+.card:hover{
+
+transform:translateY(-15px);
+
+box-shadow:
+0 20px 45px rgba(108,92,231,.25);
+
+}
+
+
+
+
+/* Buttons */
+
+
+.btn-custom{
+
+border-radius:50px;
+padding:12px 30px;
+
+}
+.btn-primary{
+
+background:
+linear-gradient(
+45deg,
+#6c5ce7,
+#00cec9
+);
+
+border:none;
+
+}
+
+
+
+
+
+/* Search */
+
+
+#search{
+
+border-radius:50px;
+
+}
+
+
+
+
+/* Back Button */
+
+
+#topBtn{
+
+position:fixed;
+
+bottom:25px;
+right:25px;
+
+display:none;
+
+border-radius:50%;
+
+width:50px;
+height:50px;
+
+}
+
+
+
+/* Footer */
+
+
+footer{
+
+margin-top:60px;
+
+}
+
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+
+<div class="container">
+
+
+<a class="navbar-brand fw-bold fs-4">
+
+
+<i class="bi bi-globe2"></i>
+
+ShineMoon☾✧...
+
+
+</a>
+
+
+
+
+<button class="navbar-toggler"
+
+data-bs-toggle="collapse"
+
+data-bs-target="#menu">
+
+
+<span class="navbar-toggler-icon"></span>
+
+
+</button>
+
+
+
+
+
+<div class="collapse navbar-collapse"
+
+id="menu">
+
+
+
+<ul class="navbar-nav me-auto">
+
+
+<li class="nav-item">
+
+<a class="nav-link active" href="#home">
+
+Home
+
+</a>
+
+</li>
+
+
+
+
+<li class="nav-item">
+
+<a class="nav-link" href="#courses">
+
+Courses
+
+</a>
+
+</li>
+
+
+
+
+
+<li class="nav-item">
+
+<a class="nav-link" href="#contact">
+
+Contact
+
+</a>
+
+</li>
+
+
+</ul>
+
+
+
+
+
+<input
+
+id="search"
+
+class="form-control me-2 w-auto"
+
+placeholder="Search Course">
+
+
+
+
+
+<button
+
+class="btn btn-warning"
+
+onclick="toggleMode()">
+
+
+<i class="bi bi-moon-stars"></i>
+
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+
+
+
+
+<!-- HERO -->
+
+
+<section class="hero" id="home">
+
+
+<div class="container text-center">
+
+
+<div class="glass">
+
+
+<h1>
+
+🌐Welcome to my online universe
+
+</h1>
+
+
+
+<p>
+
+Modern Real Time Project
+</p>
+<p>
+A place where ideas, creativity, conversations, and discoveries can come together..
+
+</p>
+
+
+
+
+<h3 id="liveTime">
+
+Loading Time...
+
+</h3>
+
+
+
+
+<div class="row mt-5">
+
+
+
+<div class="col-md-4 counter-box">
+
+
+<h2 class="counter" id="students">
+
+0
+
+</h2>
+
+
+<p>
+
+Students
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-4 counter-box">
+
+
+<h2 class="counter" id="coursesCount">
+
+0
+
+</h2>
+
+
+<p>
+
+Courses
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-4 counter-box">
+
+
+<h2 class="counter" id="projects">
+
+0
+
+</h2>
+
+
+<p>
+
+Projects
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<button
+
+class="btn btn-light btn-custom mt-4"
+
+onclick="goCourse()">
+
+
+Explore Courses
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+</section>
+<!-- COURSES SECTION -->
+
+<section id="courses" class="container my-5">
+
+
+<h2 class="text-center fw-bold mb-4">
+
+Our Latest Courses
+
+</h2>
+
+
+
+<!-- Filter Buttons -->
+
+
+<div class="text-center mb-4">
+
+
+<button class="btn btn-primary m-1"
+onclick="filterCourse('all')">
+
+All
+
+</button>
+
+
+<button class="btn btn-danger m-1"
+onclick="filterCourse('frontend')">
+
+Frontend
+
+</button>
+
+
+<button class="btn btn-success m-1"
+onclick="filterCourse('backend')">
+
+Backend
+
+</button>
+
+
+<button class="btn btn-warning m-1"
+onclick="filterCourse('design')">
+
+Design
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="row g-4" id="courseList">
+
+
+
+
+
+<!-- HTML -->
+
+
+<div class="col-md-3 course-card"
+data-category="frontend">
+
+
+<div class="card shadow h-100">
+
+
+<div class="card-body text-center">
+
+
+<i class="bi bi-filetype-html display-3 text-danger"></i>
+
+
+
+<h4 class="mt-3">
+
+HTML 5
+
+</h4>
+
+
+
+<p>
+
+Website Structure
+
+</p>
+
+
+
+<span class="badge bg-primary">
+
+Frontend
+
+</span>
+
+
+
+<br><br>
+
+
+<button class="btn btn-primary btn-custom"
+
+onclick="enroll('HTML 5')">
+
+
+Enroll Now
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- CSS -->
+
+
+<div class="col-md-3 course-card"
+
+data-category="design">
+
+
+<div class="card shadow h-100">
+
+
+<div class="card-body text-center">
+
+
+<i class="bi bi-palette-fill display-3 text-primary"></i>
+
+
+<h4 class="mt-3">
+
+CSS 3
+
+</h4>
+
+
+
+<p>
+
+Modern UI Design
+
+</p>
+
+
+
+<span class="badge bg-warning text-dark">
+
+Design
+
+</span>
+
+
+
+<br><br>
+
+
+<button class="btn btn-primary btn-custom"
+
+onclick="enroll('CSS 3')">
+
+
+Enroll Now
+
+</button>
+
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Javascript -->
+
+
+<div class="col-md-3 course-card"
+
+data-category="frontend">
+
+
+<div class="card shadow h-100">
+
+
+<div class="card-body text-center">
+
+
+<i class="bi bi-filetype-js display-3 text-warning"></i>
+
+
+
+<h4 class="mt-3">
+
+JavaScript
+
+</h4>
+
+
+
+<p>
+
+Interactive Website
+
+</p>
+
+
+
+<span class="badge bg-primary">
+
+Frontend
+
+</span>
+
+
+
+<br><br>
+
+
+<button class="btn btn-primary btn-custom"
+
+onclick="enroll('JavaScript')">
+
+
+Enroll Now
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Bootstrap -->
+
+
+<div class="col-md-3 course-card"
+
+data-category="design">
+
+
+<div class="card shadow h-100">
+
+
+<div class="card-body text-center">
+
+
+<i class="bi bi-bootstrap-fill display-3 text-success"></i>
+
+
+
+<h4 class="mt-3">
+
+Bootstrap
+
+</h4>
+
+
+
+<p>
+
+Responsive Design
+
+</p>
+
+
+
+<span class="badge bg-warning text-dark">
+
+Design
+
+</span>
+
+
+
+<br><br>
+
+
+<button class="btn btn-primary btn-custom"
+
+onclick="enroll('Bootstrap')">
+
+
+Enroll Now
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- COURSE TABLE -->
+
+
+<section class="container my-5">
+
+
+<h2 class="text-center fw-bold mb-4">
+
+Course Details
+
+</h2>
+
+
+
+<div class="table-responsive">
+
+
+<table class="table table-bordered table-hover text-center">
+
+
+<thead class="table-primary">
+
+
+<tr>
+
+
+<th>
+
+Course
+
+</th>
+
+
+<th>
+
+Duration
+
+</th>
+
+
+<th>
+
+Fees
+
+</th>
+
+
+<th>
+
+Students
+
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody>
+
+
+<tr>
+
+<td>HTML 5</td>
+
+<td>2 Weeks</td>
+
+<td>₹1000</td>
+
+<td>500+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>CSS 3</td>
+
+<td>3 Weeks</td>
+
+<td>₹1500</td>
+
+<td>400+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>JavaScript</td>
+
+<td>4 Weeks</td>
+
+<td>₹2500</td>
+
+<td>700+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Bootstrap</td>
+
+<td>2 Weeks</td>
+
+<td>₹2000</td>
+
+<td>350+</td>
+
+</tr>
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- QUICK LINKS -->
+
+
+<section class="container my-5">
+
+
+<h2 class="text-center fw-bold mb-4">
+
+Quick Links
+
+</h2>
+
+
+
+
+<div class="row g-3">
+
+
+
+<div class="col-md-3">
+
+
+<a href="#courses"
+
+class="quick-link bg-primary">
+
+
+<i class="bi bi-book fs-2"></i>
+
+<br>
+
+Courses
+
+
+</a>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-3">
+
+
+<a href="#contact"
+
+class="quick-link bg-success">
+
+
+<i class="bi bi-envelope fs-2"></i>
+
+<br>
+
+Contact
+
+
+</a>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-3">
+
+
+<a href="#home"
+
+class="quick-link bg-warning text-dark">
+
+
+<i class="bi bi-house fs-2"></i>
+
+<br>
+
+Home
+
+
+</a>
+
+
+</div>
+
+
+
+
+
+<div class="col-md-3">
+
+
+<a href="#"
+
+class="quick-link bg-danger">
+
+
+<i class="bi bi-person fs-2"></i>
+
+<br>
+
+Profile
+
+
+</a>
+
+
+</div>
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- CONTACT -->
+
+
+<section id="contact"
+
+class="container my-5">
+
+
+<h2 class="text-center fw-bold mb-4">
+
+Contact Us
+
+</h2>
+
+
+
+
+<div class="row justify-content-center">
+
+
+<div class="col-md-7">
+
+
+<form id="contactForm"
+
+class="card shadow p-4">
+
+
+
+<input
+
+class="form-control mb-3"
+
+id="name"
+
+placeholder="Your Name"
+
+required>
+
+
+
+<input
+
+class="form-control mb-3"
+
+id="email"
+
+type="email"
+
+placeholder="Your Email"
+
+required>
+
+
+
+
+<textarea
+
+class="form-control mb-3"
+
+id="message"
+
+rows="5"
+
+placeholder="Your Message">
+
+</textarea>
+
+
+
+
+<button class="btn btn-primary btn-custom">
+
+Send Message
+
+</button>
+
+
+
+</form>
+
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- FOOTER -->
+
+
+<footer class="bg-dark text-white text-center p-4">
+
+
+<h5>
+
+My Website
+
+</h5>
+
+
+<p id="footerText">
+
+</p>
+
+
+</footer>
+
+
+
+
+
+
+
+
+<!-- BACK TO TOP -->
+
+
+<button
+
+onclick="topFunction()"
+
+id="topBtn"
+
+class="btn btn-primary">
+
+
+<i class="bi bi-arrow-up"></i>
+
+
+</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+
+// ===============================
+// LIVE CLOCK
+// ===============================
+
+function liveClock(){
+
+let now = new Date();
+
+document.getElementById("liveTime").innerHTML =
+now.toLocaleString();
+
+}
+
+
+setInterval(liveClock,1000);
+
+liveClock();
+
+
+
+
+
+// ===============================
+// DARK MODE WITH STORAGE
+// ===============================
+
+
+let darkStatus =
+localStorage.getItem("darkMode");
+
+
+if(darkStatus==="on"){
+
+document.body.classList.add("dark-mode");
+
+}
+
+
+
+function toggleMode(){
+
+
+document.body.classList.toggle("dark-mode");
+
+
+if(document.body.classList.contains("dark-mode")){
+
+
+localStorage.setItem(
+"darkMode",
+"on"
+);
+
+
+}
+
+else{
+
+
+localStorage.setItem(
+"darkMode",
+"off"
+);
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+
+// ===============================
+// SEARCH COURSE REAL TIME
+// ===============================
+
+
+document
+.getElementById("search")
+.addEventListener("keyup",function(){
+
+
+let value=this.value.toLowerCase();
+
+
+
+document
+.querySelectorAll(".course-card")
+.forEach(function(card){
+
+
+let name =
+card.querySelector("h4")
+.innerText
+.toLowerCase();
+
+
+
+if(name.includes(value)){
+
+
+card.style.display="block";
+
+
+}
+
+else{
+
+
+card.style.display="none";
+
+
+}
+
+
+
+});
+
+
+});
+
+
+
+
+
+
+
+
+
+// ===============================
+// COURSE FILTER
+// ===============================
+
+
+function filterCourse(category){
+
+
+
+let cards =
+document.querySelectorAll(".course-card");
+
+
+
+cards.forEach(function(card){
+
+
+
+let type =
+card.getAttribute("data-category");
+
+
+
+if(category==="all" || type===category){
+
+
+card.style.display="block";
+
+
+}
+
+else{
+
+
+card.style.display="none";
+
+
+}
+
+
+
+});
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ===============================
+// ENROLL SYSTEM
+// ===============================
+
+
+let enrollCount =
+Number(
+localStorage.getItem("enroll")
+)||0;
+
+
+
+function enroll(course){
+
+
+
+enrollCount++;
+
+
+
+localStorage.setItem(
+"enroll",
+enrollCount
+);
+
+
+
+showToast(
+course+
+" Enrollment Successful!"
+);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ===============================
+// TOAST MESSAGE
+// ===============================
+
+
+function showToast(message){
+
+
+
+let toast =
+document.createElement("div");
+
+
+
+toast.innerHTML=message;
+
+
+
+toast.style.position="fixed";
+
+toast.style.bottom="30px";
+
+toast.style.right="30px";
+
+toast.style.background="#0d6efd";
+
+toast.style.color="white";
+
+toast.style.padding="15px 25px";
+
+toast.style.borderRadius="30px";
+
+toast.style.zIndex="9999";
+
+toast.style.boxShadow=
+"0 5px 20px rgba(0,0,0,.3)";
+
+
+
+document.body.appendChild(toast);
+
+
+
+setTimeout(()=>{
+
+
+toast.remove();
+
+
+},3000);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ===============================
+// COUNTER ANIMATION
+// ===============================
+
+
+function counter(id,target){
+
+
+
+let num=0;
+
+
+
+let interval=setInterval(()=>{
+
+
+num++;
+
+
+
+document.getElementById(id)
+.innerHTML=num;
+
+
+
+if(num>=target){
+
+
+clearInterval(interval);
+
+
+}
+
+
+
+},25);
+
+
+
+}
+
+
+
+counter(
+"students",
+1500
+);
+
+
+counter(
+"coursesCount",
+25
+);
+
+
+counter(
+"projects",
+100
+);
+
+
+
+
+
+
+
+
+
+// ===============================
+// CONTACT FORM
+// ===============================
+
+
+document
+.getElementById("contactForm")
+.addEventListener(
+"submit",
+function(e){
+
+
+
+e.preventDefault();
+
+
+
+let name =
+document.getElementById("name")
+.value;
+
+
+
+let email =
+document.getElementById("email")
+.value;
+
+
+
+let message =
+document.getElementById("message")
+.value;
+
+
+
+
+
+if(name==="" ||
+email===""){
+
+
+showToast(
+"Please fill required fields"
+);
+
+
+return;
+
+
+}
+
+
+
+
+
+let data={
+
+
+name:name,
+
+email:email,
+
+message:message,
+
+date:new Date()
+.toLocaleString()
+
+
+};
+
+
+
+
+
+let old =
+JSON.parse(
+localStorage.getItem("messages")
+)
+|| [];
+
+
+
+old.push(data);
+
+
+
+localStorage.setItem(
+"messages",
+JSON.stringify(old)
+);
+
+
+
+
+showToast(
+"Message Sent Successfully"
+);
+
+
+
+this.reset();
+
+
+
+});
+
+
+
+
+
+
+
+
+
+// ===============================
+// BACK TO TOP
+// ===============================
+
+
+let topBtn =
+document.getElementById("topBtn");
+
+
+
+window.onscroll=function(){
+
+
+
+if(
+document.documentElement.scrollTop>300
+){
+
+
+topBtn.style.display="block";
+
+
+}
+
+else{
+
+
+topBtn.style.display="none";
+
+
+}
+
+
+};
+
+
+
+
+
+
+function topFunction(){
+
+
+window.scrollTo({
+
+
+top:0,
+
+
+behavior:"smooth"
+
+
+});
+
+
+}
+
+
+
+
+
+
+
+
+
+// ===============================
+// FOOTER YEAR
+// ===============================
+
+
+document
+.getElementById("footerText")
+.innerHTML =
+
+"© "+
+new Date().getFullYear()+
+" My Website | Modern Real Time Bootstrap Project";
+
+
+
+</script>
